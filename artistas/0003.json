@@ -1,0 +1,24 @@
+{
+    "id": 3,
+    "nombre": "Ritmo Violeta",
+    "rango": "Nuevo",
+    "categorias": [
+        {
+            "id": "dancer",
+            "hashtags": [
+                "K-Pop",
+                "Hip Hop",
+                "Freestyle"
+            ],
+            "contenidos": [
+                "SFW"
+            ]
+        }
+    ],
+    "redes": [
+        "https://example.com/ritmo"
+    ],
+    "imagenes": 3,
+    "revLogo": 1798154248,
+    "revGaleria": 1797983732
+}

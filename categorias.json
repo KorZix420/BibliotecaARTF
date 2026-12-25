@@ -1,0 +1,71 @@
+{
+    "categorias": [
+        {
+            "id": "3d",
+            "nombre": "3D",
+            "hashtags": [
+                "Avatares",
+                "Props",
+                "Mundos",
+                "Ropa"
+            ],
+            "contenidos": [
+                "SFW",
+                "NSFW"
+            ]
+        },
+        {
+            "id": "2d",
+            "nombre": "2D",
+            "hashtags": [
+                "Ilustración",
+                "Iconos",
+                "Emotes",
+                "Texturas"
+            ],
+            "contenidos": [
+                "SFW",
+                "NSFW"
+            ]
+        },
+        {
+            "id": "singer",
+            "nombre": "Singer",
+            "hashtags": [
+                "Pop",
+                "Rock",
+                "Rap",
+                "R&B",
+                "Covers"
+            ],
+            "contenidos": [
+                "SFW"
+            ]
+        },
+        {
+            "id": "dancer",
+            "nombre": "Dancer",
+            "hashtags": [
+                "Love Dance",
+                "Pop",
+                "K-Pop",
+                "Hip Hop",
+                "House",
+                "Shuffle",
+                "Breakdance",
+                "Popping",
+                "Contemporáneo",
+                "Freestyle"
+            ],
+            "contenidos": [
+                "SFW",
+                "NSFW"
+            ]
+        }
+    ],
+    "rangos": [
+        "Nuevo",
+        "Intermedio",
+        "Profesional"
+    ]
+}

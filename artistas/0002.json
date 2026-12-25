@@ -1,0 +1,24 @@
+{
+    "id": 2,
+    "nombre": "Tinta Nómada",
+    "rango": "Intermedio",
+    "categorias": [
+        {
+            "id": "2d",
+            "hashtags": [
+                "Ilustración",
+                "Iconos"
+            ],
+            "contenidos": [
+                "SFW",
+                "NSFW"
+            ]
+        }
+    ],
+    "redes": [
+        "https://example.com/tinta"
+    ],
+    "imagenes": 3,
+    "revLogo": 1798154248,
+    "revGaleria": 1797983732
+}

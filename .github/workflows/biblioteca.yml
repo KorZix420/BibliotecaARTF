@@ -1,0 +1,72 @@
+# Lo genera Unity (Artificers): no lo edites a mano.
+name: Cambiar disponibilidad
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      artista:
+        description: Artista
+        type: choice
+        required: true
+        options:
+          - "(elige un artista)"
+          - "0001 - Luna Prisma"
+          - "0002 - Tinta Nómada"
+          - "0003 - Ritmo Violeta"
+      estado:
+        description: Comisiones
+        type: choice
+        required: true
+        options: [Abierto, Cerrado]
+
+jobs:
+  cambiar:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - env:
+          ARTISTA: ${{ inputs.artista }}
+          ESTADO: ${{ inputs.estado }}
+        run: |
+          id="${ARTISTA%% *}"
+          if ! [[ "$id" =~ ^[0-9]{4}$ && -f "artistas/$id.json" ]]; then
+            echo "::error::Elige un artista de la lista"; exit 1
+          fi
+          mkdir -p cerrados
+          if [ "$ESTADO" = Cerrado ]; then : > "cerrados/$id"; else rm -f "cerrados/$id"; fi
+          git add -A
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "$id: $ESTADO"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 2
+          done
+          exit 1
+
+  publicar:
+    needs: cambiar
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency: publicar
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - run: python3 construir.py
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: publico
+      - uses: actions/deploy-pages@v5

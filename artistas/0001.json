@@ -1,0 +1,23 @@
+{
+    "id": 1,
+    "nombre": "Luna Prisma",
+    "rango": "Profesional",
+    "categorias": [
+        {
+            "id": "3d",
+            "hashtags": [
+                "Avatares",
+                "Props"
+            ],
+            "contenidos": [
+                "SFW"
+            ]
+        }
+    ],
+    "redes": [
+        "https://example.com/prisma"
+    ],
+    "imagenes": 3,
+    "revLogo": 1798154248,
+    "revGaleria": 1797983732
+}
