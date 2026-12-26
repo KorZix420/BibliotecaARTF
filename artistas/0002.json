@@ -1,13 +1,18 @@
 {
     "id": 2,
     "nombre": "Tinta Nómada",
-    "rango": "Intermedio",
+    "rango": "Profecional",
+    "reputacion": "Intermedia",
     "categorias": [
         {
             "id": "2d",
             "hashtags": [
                 "Ilustración",
                 "Iconos"
+            ],
+            "habilidades": [
+                "Lineart",
+                "Sombreado"
             ],
             "contenidos": [
                 "SFW",

@@ -5,13 +5,51 @@
             "nombre": "3D",
             "hashtags": [
                 "Avatares",
-                "Props",
                 "Mundos",
-                "Ropa"
+                "Editor",
+                "Animador",
+                "Props",
+                "Ropa",
+                "Accesorios",
+                "Cabello",
+                "Personajes",
+                "Criaturas",
+                "Vehículos",
+                "Armas",
+                "Escenarios",
+                "Arquitectura",
+                "VTuber 3D",
+                "Impresión 3D",
+                "Assets de juegos"
+            ],
+            "habilidades": [
+                "Modelado",
+                "Escultura",
+                "Retopología",
+                "UVs",
+                "Texturizado",
+                "Animaciones",
+                "Rigging",
+                "Weight paint",
+                "Blendshapes",
+                "Face tracking",
+                "PhysBones",
+                "Shaders",
+                "Partículas",
+                "Iluminación",
+                "Optimización",
+                "Versión Quest",
+                "Udon",
+                "Toggles y menús",
+                "Renders",
+                "Blender",
+                "Unity",
+                "Substance Painter",
+                "ZBrush"
             ],
             "contenidos": [
-                "SFW",
-                "NSFW"
+                "NSFW",
+                "SFW"
             ]
         },
         {
@@ -21,7 +59,44 @@
                 "Ilustración",
                 "Iconos",
                 "Emotes",
-                "Texturas"
+                "Texturas",
+                "Retratos",
+                "Chibi",
+                "Diseño de personajes",
+                "Hojas de referencia",
+                "Concept art",
+                "Fondos",
+                "Logos",
+                "Banners",
+                "Stickers",
+                "Cómic y manga",
+                "Pixel art",
+                "VTuber 2D",
+                "Animación 2D",
+                "Diseño gráfico",
+                "Miniaturas",
+                "Pósters",
+                "Overlays de stream"
+            ],
+            "habilidades": [
+                "Boceto",
+                "Lineart",
+                "Color plano",
+                "Sombreado",
+                "Pintura digital",
+                "Anime",
+                "Semirrealismo",
+                "Realismo",
+                "Anatomía",
+                "Perspectiva",
+                "Composición",
+                "Tipografía",
+                "Vectores",
+                "Rigging Live2D",
+                "Photoshop",
+                "Clip Studio Paint",
+                "Procreate",
+                "Illustrator"
             ],
             "contenidos": [
                 "SFW",
@@ -37,6 +112,12 @@
                 "Rap",
                 "R&B",
                 "Covers"
+            ],
+            "habilidades": [
+                "Composición",
+                "Letras",
+                "Coros",
+                "Mezcla"
             ],
             "contenidos": [
                 "SFW"
@@ -57,15 +138,91 @@
                 "Contemporáneo",
                 "Freestyle"
             ],
+            "habilidades": [
+                "Coreografía",
+                "Improvisación",
+                "Full body",
+                "Baile en grupo"
+            ],
             "contenidos": [
                 "SFW",
                 "NSFW"
             ]
+        },
+        {
+            "id": "musico",
+            "nombre": "Musico",
+            "hashtags": [
+                "Productor",
+                "Compositor",
+                "Beatmaker",
+                "DJ",
+                "Instrumentista",
+                "Banda",
+                "Remixes",
+                "Bandas sonoras",
+                "Música para mundos",
+                "Música para juegos",
+                "Jingles e intros",
+                "Efectos de sonido",
+                "Electrónica",
+                "House",
+                "Techno",
+                "Dubstep",
+                "Drum and bass",
+                "Trap",
+                "Hip Hop",
+                "Lo-fi",
+                "Pop",
+                "Rock",
+                "Metal",
+                "Jazz",
+                "Clásica",
+                "Orquestal",
+                "Ambiental",
+                "Reguetón",
+                "Folk"
+            ],
+            "habilidades": [
+                "Composición",
+                "Arreglos",
+                "Producción",
+                "Beatmaking",
+                "Mezcla",
+                "Masterización",
+                "Grabación",
+                "Edición de audio",
+                "Diseño de sonido",
+                "Síntesis",
+                "Sampleo",
+                "Teoría musical",
+                "Improvisación",
+                "DJ en vivo",
+                "Piano",
+                "Guitarra",
+                "Bajo",
+                "Batería",
+                "Violín",
+                "Saxofón",
+                "FL Studio",
+                "Ableton Live",
+                "Logic Pro",
+                "Pro Tools",
+                "Cubase",
+                "Reaper"
+            ],
+            "contenidos": [
+                "SFW",
+                "Instrumental",
+                "Con voz",
+                "Libre de derechos"
+            ]
         }
     ],
     "rangos": [
-        "Nuevo",
-        "Intermedio",
-        "Profesional"
+        "ARTF",
+        "Profecional",
+        "Artista Independiente",
+        "Sin verificar"
     ]
 }

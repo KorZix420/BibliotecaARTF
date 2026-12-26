@@ -1,7 +1,8 @@
 {
     "id": 3,
     "nombre": "Ritmo Violeta",
-    "rango": "Nuevo",
+    "rango": "ARTF",
+    "reputacion": "Problemático",
     "categorias": [
         {
             "id": "dancer",
@@ -9,6 +10,9 @@
                 "K-Pop",
                 "Hip Hop",
                 "Freestyle"
+            ],
+            "habilidades": [
+                "Coreografía"
             ],
             "contenidos": [
                 "SFW"

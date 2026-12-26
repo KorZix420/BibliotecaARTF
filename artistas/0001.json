@@ -1,13 +1,17 @@
 {
     "id": 1,
     "nombre": "Luna Prisma",
-    "rango": "Profesional",
+    "rango": "Artista Independiente",
+    "reputacion": "Excelente",
     "categorias": [
         {
             "id": "3d",
             "hashtags": [
-                "Avatares",
-                "Props"
+                "Avatares"
+            ],
+            "habilidades": [
+                "Modelado",
+                "Texturizado"
             ],
             "contenidos": [
                 "SFW"
