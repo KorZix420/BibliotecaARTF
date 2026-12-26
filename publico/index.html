@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<!-- Portada web de la biblioteca: lee los mismos datos.json, logos y galerías que el tablero del mundo. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Articifer · Biblioteca de artistas</title>
+<meta name="description" content="Encuentra artistas por especialidad, rango, habilidades y estado de comisiones.">
+<meta name="theme-color" content="#1a174b">
+<link rel="icon" href="icono.png">
+<style>
+:root{--fondo:#160d3b;--lateral:#1a174b;--pieza:#25215f;--pieza2:#312c7c;--hueco:#0e0c2c;--morado:#5a43c9;--borde:#4a3bb0;--claro:#eef0ff;--lila:#a99cff;--gris:#a3a6da;
+--punta:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,16px 100%,0 calc(100% - 16px));
+--hexa:polygon(50% 0,93.3% 25%,93.3% 75%,50% 100%,6.7% 75%,6.7% 25%)}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{background:var(--fondo);color:var(--claro);font:17px/1.55 Arial,"Liberation Sans",Helvetica,sans-serif;min-height:100vh;display:grid;grid-template-columns:270px 1fr;overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit;border:0;border-radius:0;background:none;outline:none}
+aside{background:var(--lateral);padding:28px 24px}
+aside>div{position:sticky;top:28px;display:grid;gap:14px}
+.marca{display:block;width:200px;height:auto;margin-bottom:12px}
+.campo{position:relative;display:block;height:56px;background:var(--pieza);clip-path:var(--punta)}
+.campo:hover,.campo:focus-within{background:var(--pieza2)}
+.campo.buscar{background:var(--hueco);margin-bottom:12px}
+.campo.buscar:focus-within{box-shadow:inset 0 -3px var(--lila)}
+.campo input,.campo select{width:100%;height:100%;padding:0 46px 0 18px;appearance:none;cursor:pointer;text-overflow:ellipsis}
+.campo input{cursor:text;padding-right:28px}
+.campo input::placeholder{color:var(--gris);opacity:1}
+.campo option{background:var(--pieza2);color:var(--claro)}
+.campo span{position:absolute;left:18px;top:7px;font-size:12px;line-height:1.3;color:#cfc6ff;opacity:0;pointer-events:none}
+.campo.elegido{background:var(--morado)}
+.campo.elegido:hover,.campo.elegido:focus-within{background:#6a54d8}
+.campo.elegido span{opacity:1}
+.campo.elegido select{padding-top:15px}
+.campo:has(select)::after{content:"";position:absolute;right:28px;top:20px;width:9px;height:9px;border:solid var(--lila);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.campo select:focus-visible{box-shadow:inset 0 -3px var(--lila)}
+.limpiar{justify-self:start;padding:6px 0;color:var(--lila);cursor:pointer}
+.limpiar:hover,.limpiar:focus-visible{color:var(--claro);text-decoration:underline}
+main{padding:36px 40px 60px;min-width:0;max-width:1240px}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:26px}
+.tarjeta{position:relative;display:grid;grid-template-columns:1fr 128px;gap:0 14px;align-content:start;text-align:left;text-decoration:none;color:inherit;background:var(--pieza);padding:26px 26px 24px 30px;clip-path:polygon(0 0,calc(100% - 60px) 0,100% 60px,100% 100%,40px 100%,0 calc(100% - 40px))}
+.tarjeta:hover,.tarjeta:focus-visible{background:var(--pieza2);outline:none}
+.tarjeta h2{grid-column:1/-1;font-size:29px;line-height:1.2;margin:0 44px 14px 0}
+.tarjeta .hexa{align-self:center;width:128px}
+.etiquetas{grid-column:1/-1;margin-top:14px;min-height:1.55em;color:var(--gris);font-size:16px}
+.rango{color:var(--lila)}.abierto{color:#86d3ff}.cerrado{color:#9a9dd0}
+.hexa{position:relative;aspect-ratio:1;background:var(--borde);clip-path:var(--hexa)}
+.hexa i{position:absolute;inset:7%;background:var(--pieza);clip-path:var(--hexa)}
+.hexa b{position:absolute;inset:-5%;background-size:800% 800%}
+.aviso{color:var(--gris);text-align:center;padding:18vh 0;font-size:20px;grid-column:1/-1}
+.volver{display:inline-block;background:var(--pieza);padding:12px 40px 12px 28px;clip-path:var(--punta);color:inherit;text-decoration:none}
+.volver:hover,.volver:focus-visible{background:var(--morado);outline:none}
+.ficha{display:grid;grid-template-columns:minmax(250px,1fr) 2fr;gap:40px;margin-top:28px}
+.ficha .hexa{width:180px;margin:0 0 18px -12px}
+.ficha h1{font-size:38px;line-height:1.15;margin-bottom:10px}
+.ficha h2{font-size:17px;font-weight:400;color:var(--lila);margin:26px 0 8px}
+.ficha .temas{color:var(--gris);margin-top:14px}
+.ficha .temas strong{color:var(--claro);font-weight:400}
+.red{display:block;background:var(--hueco);color:var(--claro);padding:12px 34px 12px 18px;margin-bottom:8px;clip-path:var(--punta);text-decoration:none}
+.red:hover,.red:focus-visible{background:var(--morado);outline:none}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;align-content:start}
+.galeria div{aspect-ratio:1;background-size:200% 200%}
+@media(max-width:820px){
+ body{display:block}aside{padding:20px}aside>div{position:static;grid-template-columns:1fr 1fr;gap:10px}
+ .marca,.buscar,.limpiar{grid-column:1/-1}.marca{width:180px;margin:0}.campo.buscar{margin:0}
+ .campo{font-size:15px}.campo input{font-size:16px}.campo select{padding:0 32px 0 12px;font-size:13px}.campo span{left:12px}.campo:has(select)::after{right:20px}
+ main{padding:24px 20px 48px}.ficha{grid-template-columns:1fr;gap:28px}
+}
+@media(max-width:430px){.tarjeta{padding:22px 18px 22px 22px;grid-template-columns:1fr 104px;font-size:16px}.tarjeta .hexa{width:104px}.tarjeta h2{font-size:25px}}
+</style>
+</head>
+<body>
+<aside><div>
+<img class="marca" src="cabecera.png" width="508" height="130" alt="Articifer">
+<label class="campo buscar"><input id="buscar" type="search" placeholder="Buscar…" aria-label="Buscar artistas"></label>
+<div id="filtros" style="display:contents"></div>
+<button class="limpiar" id="limpiar" hidden>Quitar filtros</button>
+</div></aside>
+<main>
+<div class="lista" id="lista" aria-live="polite"><p class="aviso">Cargando biblioteca…</p></div>
+<div id="ficha" hidden></div>
+</main>
+<noscript>Activa JavaScript para ver la biblioteca.</noscript>
+<script>
+'use strict';
+// Mismo orden, niveles y colores que el tablero (Biblioteca.cs).
+const FILTROS = [['tipo', 'Artista'], ['hashtags', 'Especialidad'], ['rango', 'Rango'], ['habilidades', 'Habilidades'], ['contenidos', 'Tipo de contenido'], ['abierto', 'Abierto a comisión']];
+const POR_TIPO = ['hashtags', 'habilidades', 'contenidos'];
+const NIVELES = {Excelente: '#6fdc8c', Buena: '#b6e36a', Intermedia: '#f5d565', Mala: '#ffa861', 'Problemático': '#ff7280'};
+const $ = id => document.getElementById(id);
+const elegido = Object.fromEntries(FILTROS.map(([k]) => [k, '']));
+let datos = null;
+
+// Los nombres vienen de fuera: todo entra como texto, nunca como HTML.
+function crear(etiqueta, clase, ...hijos) {
+  const e = document.createElement(etiqueta);
+  if (clase) e.className = clase;
+  e.append(...hijos);
+  return e;
+}
+const plano = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const nombreTipo = id => (datos.categorias.find(c => c.id === id) || {}).nombre || id;
+const temas = c => POR_TIPO.flatMap(k => c[k] || []);
+
+function opciones(filtro) {
+  if (filtro === 'tipo') return datos.categorias.map(c => [c.id, c.nombre]);
+  if (filtro === 'rango') return (datos.rangos || []).map(r => [r, r]);
+  if (filtro === 'abierto') return [['si', 'Abierto'], ['no', 'Cerrado']];
+  const suyas = datos.categorias.filter(c => !elegido.tipo || c.id === elegido.tipo).flatMap(c => c[filtro] || []);
+  return [...new Set(suyas)].map(o => [o, o]);
+}
+
+function pintarFiltros() {
+  for (const [k, nombre] of FILTROS) {
+    const ops = opciones(k), s = $('f-' + k);
+    if (!ops.some(([v]) => v === elegido[k])) elegido[k] = '';
+    s.replaceChildren(new Option(elegido[k] ? 'Todos' : nombre, ''), ...ops.map(([v, t]) => new Option(t, v)));
+    s.value = elegido[k];
+    s.parentNode.classList.toggle('elegido', !!elegido[k]);
+  }
+  $('limpiar').hidden = !$('buscar').value && !Object.values(elegido).some(Boolean);
+}
+
+function coincide(a) {
+  const cats = a.categorias.filter(c => !elegido.tipo || c.id === elegido.tipo);
+  if (!cats.length && elegido.tipo) return false;
+  for (const k of POR_TIPO) if (elegido[k] && !cats.some(c => (c[k] || []).includes(elegido[k]))) return false;
+  if (elegido.rango && a.rango !== elegido.rango) return false;
+  if (elegido.abierto && !!a.abierto !== (elegido.abierto === 'si')) return false;
+  const texto = [a.nombre, a.rango, ...a.categorias.flatMap(c => [nombreTipo(c.id), ...temas(c)])].join(' ');
+  return plano(texto).includes(plano($('buscar').value.trim()));
+}
+
+// Hojas de Unity: la fila 0 de los logos es la de abajo.
+function logo(a) {
+  const celda = (a.id - 1) % 64, b = crear('b');
+  b.style.backgroundImage = `url(logos/${Math.floor((a.id - 1) / 64)}.png?v=${Number(a.revLogo) || 0})`;
+  b.style.backgroundPosition = `${celda % 8 / 7 * 100}% ${(7 - Math.floor(celda / 8)) / 7 * 100}%`;
+  return crear('div', 'hexa', crear('i', '', b));
+}
+
+function lineas(a) {
+  const r = [crear('p', 'rango', a.rango || ''), crear('p', a.abierto ? 'abierto' : 'cerrado', a.abierto ? 'Comisiones abiertas' : 'Comisiones cerradas')];
+  if (a.reputacion) {
+    r.push(crear('p', '', 'R: ' + a.reputacion));
+    r[2].style.color = NIVELES[a.reputacion] || '#ff7280';
+  }
+  return r;
+}
+
+function tarjeta(a) {
+  const c = a.categorias.find(c => c.id === elegido.tipo) || a.categorias[0], info = lineas(a);
+  let extra = [];
+  if (c) {
+    const h = c.hashtags || [];
+    info.splice(1, 0, crear('p', '', nombreTipo(c.id) + (h.length ? ' · ' + h[0] : '')));
+    extra = [...h.slice(1), ...(c.contenidos || [])].slice(0, 3);
+  }
+  const t = crear('a', 'tarjeta', crear('h2', '', a.nombre), crear('div', '', ...info), logo(a), crear('p', 'etiquetas', extra.map(e => '#' + e).join('  ')));
+  t.href = '#artista-' + a.id;
+  return t;
+}
+
+function ficha(a) {
+  const izq = crear('div', '', logo(a), crear('h1', '', a.nombre), ...lineas(a));
+  for (const c of a.categorias) izq.append(crear('p', 'temas', crear('strong', '', nombreTipo(c.id)), ' ' + temas(c).map(t => '#' + t).join(' ')));
+  const redes = (a.redes || []).filter(r => /^https?:\/\//i.test(r));
+  if (redes.length) izq.append(crear('h2', '', 'Redes sociales'));
+  for (const r of redes) {
+    const e = crear('a', 'red', r.replace(/^https?:\/\/(www\.)?/i, ''));
+    e.href = r; e.target = '_blank'; e.rel = 'noopener noreferrer nofollow';
+    izq.append(e);
+  }
+  const der = crear('div', 'galeria');
+  for (let i = 0; i < Math.min(a.imagenes || 0, 4); i++) {
+    const d = crear('div');
+    d.style.backgroundImage = `url(galeria/${String(a.id).padStart(4, '0')}.jpg?v=${Number(a.revGaleria) || 0})`;
+    d.style.backgroundPosition = `${i % 2 * 100}% ${Math.floor(i / 2) * 100}%`;
+    d.setAttribute('role', 'img');
+    d.setAttribute('aria-label', `Trabajo ${i + 1} de ${a.nombre}`);
+    der.append(d);
+  }
+  const volver = crear('a', 'volver', 'Volver');
+  volver.href = '#';
+  return [volver, crear('div', 'ficha', izq, der)];
+}
+
+function pintar() {
+  if (!datos) return;
+  pintarFiltros();
+  const id = Number((location.hash.match(/^#artista-(\d+)$/) || [])[1]), a = datos.artistas.find(x => x.id === id);
+  $('lista').hidden = !!a;
+  $('ficha').hidden = !a;
+  document.title = (a ? a.nombre + ' · ' : '') + 'Articifer · Biblioteca de artistas';
+  if (a) { $('ficha').replaceChildren(...ficha(a)); return; }
+  const vistos = datos.artistas.filter(coincide).map(tarjeta);
+  $('lista').replaceChildren(...(vistos.length ? vistos : [crear('p', 'aviso', 'No hay artistas con esos filtros.')]));
+}
+
+// Al filtrar desde una ficha se vuelve a la lista.
+function filtrar() {
+  if (location.hash.length > 1) history.pushState(null, '', location.pathname + location.search);
+  pintar();
+}
+
+for (const [k, nombre] of FILTROS) {
+  const s = crear('select');
+  s.id = 'f-' + k;
+  s.setAttribute('aria-label', nombre);
+  s.append(new Option(nombre, ''));
+  s.onchange = () => { elegido[k] = s.value; filtrar(); };
+  $('filtros').append(crear('label', 'campo', crear('span', '', nombre), s));
+}
+$('buscar').oninput = filtrar;
+$('limpiar').onclick = () => { $('buscar').value = ''; for (const k in elegido) elegido[k] = ''; filtrar(); };
+addEventListener('hashchange', () => { pintar(); scrollTo(0, 0); });
+addEventListener('popstate', pintar);
+
+fetch('datos.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw r.status; return r.json(); })
+  .then(d => { d.artistas = d.artistas.filter(a => a && a.id && a.nombre).map(a => ({...a, categorias: a.categorias || []})); datos = d; pintar(); })
+  .catch(e => { console.error(e); $('lista').replaceChildren(crear('p', 'aviso', 'No se pudo cargar la biblioteca. Vuelve a intentarlo en unos minutos.')); });
+</script>
+</body>
+</html>
